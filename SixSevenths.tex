@@ -1,0 +1,284 @@
+\documentclass[11pt,oneside,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,booktabs,microtype}
+\usepackage[letterpaper,textwidth=6in,textheight=9in,centering]{geometry}
+\usepackage[hidelinks,pdftitle={Six sevenths for two groups with at most thirteen distinct triples}]{hyperref}
+\raggedbottom
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\F}{\mathbb F}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\seventh}{\tfrac17}
+
+\title[Six sevenths for two groups]{Six sevenths for two groups\\ with at most thirteen distinct triples}
+\author{Zijun Meng}
+\date{27 December 2026}
+\keywords{Democratic fair division, indivisible goods, uniform hypergraphs, triple systems}
+
+\begin{document}
+
+\begin{abstract}
+Two groups divide a finite set of indivisible goods. Each agent names three
+goods and is satisfied if their group receives at least one of them.
+We prove that at least six sevenths of \emph{each} group can be satisfied
+if at most thirteen different triples occur across the two groups.
+The populations may assign different weights to the same triples.
+The proof reduces the problem to eight goods and two configurations on nine
+goods. For each configuration, ten explicit cuts suffice. The Fano plane
+makes the fraction sharp.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+Segal-Halevi and Suksompong \cite{SS} introduced democratic fairness for
+groups. In the case of one out of three desired goods, Ireland
+\cite[Theorems 1.3 and 1.4]{Ireland} proves a general guarantee of $5/6$
+and a guarantee of $6/7$ for at most eight goods. The question in
+\cite[Section 7]{Ireland} is whether $6/7$ always holds. We consider the
+number of distinct requests, allowing arbitrarily many agents and goods.
+
+Let $\HH\subseteq\binom{V}{3}$ be the set of requested triples.
+Write $r_T$ and $b_T$ for the fractions of the red and blue groups requesting
+$T$. More generally, $r$ and $b$ can be any two probability distributions
+on $\HH$. A request made by both groups counts only once toward the
+limit of thirteen. For either distribution $w$, set
+\[
+ w(S)=\sum_{T\in\HH,\ T\subseteq S} w_T .
+\]
+If red receives $P$ and blue receives $Q=V\setminus P$, their respective
+losses (fractions unsatisfied) are $r(Q)$ and $b(P)$.
+
+\begin{theorem}\label{main}
+If $|\HH|\le13$, there is a partition $V=P\sqcup Q$ such that
+\[
+                  r(Q)\le \seventh \qquad\text{and}\qquad b(P)\le \seventh .
+\]
+The constant $1/7$ cannot be decreased.
+\end{theorem}
+
+\begin{proof}[Sharpness of Theorem~\ref{main}]
+Use the seven lines of the Fano plane, with one agent per line in each
+group, as in \cite[Section 1.1]{Ireland}. On points $0$ through $6$ the
+lines can be written
+\[
+   012,\quad034,\quad056,\quad135,\quad146,\quad236,\quad245.
+\]
+One group receives at most three
+points. If these form a line, the agent requesting that line in the other
+group loses. Otherwise the smaller side meets at most six lines.
+Indeed, three noncollinear points meet $3\cdot3-3=6$ lines, and two points
+meet just five. Thus some group loses at least one of its seven agents.
+\end{proof}
+
+\pagebreak[3]
+\section{Reduction to two configurations}\label{sec:reduction}
+
+\subsection{Merging goods}
+Delete unrequested goods. Whenever two goods occur together in no triple,
+identify them, adding the weights of requests that become identical in
+each group separately. All requests still have three distinct goods.
+Giving the two original goods to the owner of the merged good preserves
+each agent's outcome. Repeat until every pair occurs. If $v$ goods remain,
+then $\binom v2\le 3|\HH|\le39$, so $v\le9$. We reuse $\HH$ for this reduced
+family.
+
+\subsection{At most eight goods}
+We recall Ireland's argument \cite[Theorem 1.4]{Ireland}. Embed the goods
+in $\F_2^3$. Each of the fourteen affine planes gives a choice of $P$ by
+intersection with the goods. Every triple belongs to exactly one plane,
+and the complement of a plane is another plane. Thus the sum of
+$r(Q)+b(P)$ over the fourteen choices is $2$. Some choice has combined
+loss at most $1/7$, as required.
+
+\subsection{Nine goods}
+Use the digits $0,\ldots,8$ for goods and write $ijk$ for a triple.
+The column indices in Table~\ref{templates} name request types, not goods.
+For instance, type $0$ of $Y$ requests goods $1,2,3$.
+
+\begin{table}[htbp]
+\centering\small
+\caption{The two templates. A type may have zero weight in either group.}
+\label{templates}
+\setlength{\tabcolsep}{4.2pt}
+\renewcommand{\arraystretch}{1.14}
+\begin{tabular}{@{}c*{13}{c}@{}}
+\toprule
+$i$&0&1&2&3&4&5&6&7&8&9&10&11&12\\
+\midrule
+$X$&012&345&678&036&147&258&048&156&237&057&138&246&013\\
+$Y$&123&124&025&026&017&018&034&156&278&357&368&458&467\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{lemma}\label{classification}
+Every pair-covering family of at most thirteen distinct triples on nine
+goods is, up to relabeling, $X$, $X$ without its last triple, or $Y$.
+\end{lemma}
+\begin{proof}
+Covering $36$ pairs requires at least twelve triples. With twelve, every
+pair occurs once, and each point lies in four triples. We show that the
+family is the affine plane of order three. Fix a triple $L$. Exactly nine
+other triples meet $L$. Each point outside $L$ lies in three triples
+meeting $L$ and one disjoint from it. The two disjoint from $L$ therefore
+partition its complement. Regard the resulting three disjoint triples
+as rows. Each of the nine remaining triples meets every row once.
+The third-row point is a Latin square function of the first two points.
+Permuting labels within rows makes its first row and first column
+$0,1,2$. The remaining entries are forced, giving addition modulo three.
+This gives the unique system, realized by columns $0$ to $11$ of $X$.
+
+For thirteen triples, form a multigraph with one edge for each occurrence
+of a pair beyond its first. The graph has three edges and every degree
+is even, since a point in $d$ triples has excess degree $2d-8$.
+The graph is loopless, so its edges form a triangle $S$.
+If $S$ itself is a request, deleting it leaves the affine plane above.
+The deleted triple is noncollinear in that plane, since requests are
+distinct. An affine change of coordinates takes any ordered noncollinear
+triple to $0,1,3$ in the row-major labeling of $\F_3^2$, giving $X$.
+
+Otherwise label $S=\{0,1,2\}$. Each pair in $S$ occurs twice, giving six
+triples with two points in $S$. Their outside points are distinct, since
+two pairs in $S$ intersect and no pair joining $S$ to its complement repeats.
+Group these outside points into pairs $34,56,78$ according to the omitted
+point $0,1,2$, respectively. Now $0$ still needs to be paired with $3$
+and $4$, but cannot meet any other point again. This forces $034$.
+Similarly $156$ and $278$ are forced. The last four triples each take one point from each outside
+pair and cover every cross-pair once. Their third choices form a Latin
+square of order two, unique up to swapping labels. These are precisely
+the last four columns of $Y$.
+\end{proof}
+
+\pagebreak[3]
+\section{Ten cuts for each configuration}
+For a four-element set $A$ let $I(A)$ be the indices of the triples
+contained in $A$, and write $\bar A=V\setminus A$. The order of the
+two sides can be chosen separately for each cut. For a fixed group
+with weights $w_i$, call a set of indices \emph{heavy} if its total
+weight exceeds $1/7$. In particular, a heavy index has $w_i>1/7$.
+
+\begin{table}[htbp]
+\centering
+\caption{Cuts on nine goods. Only the $A$ columns list goods. All entries in
+the $I$ columns are sets of type indices from Table~\ref{templates}.}
+\label{cuts}
+\renewcommand{\arraystretch}{1.19}
+\setlength{\tabcolsep}{8pt}
+\begin{tabular}{@{}rccc@{\hspace{22pt}}ccc@{}}
+\toprule
+&\multicolumn{3}{c}{Template $X$}&\multicolumn{3}{c}{Template $Y$}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Cut & $A$ & $I(A)$ & $I(\bar A)$ & $A$ & $I(A)$ & $I(\bar A)$\\
+\midrule
+1&1257&$\varnothing$&$\{3,6\}$&0678&$\varnothing$&$\{0,1\}$\\
+2&1346&$\varnothing$&$\{5,9\}$&1478&$\varnothing$&$\{2,3\}$\\
+3&0247&$\varnothing$&$\{7,10\}$&2358&$\varnothing$&$\{4,12\}$\\
+4&0158&$\varnothing$&$\{8,11\}$&2457&$\varnothing$&$\{5,10\}$\\
+\midrule
+5&3568&$\varnothing$&$\{0,4\}$&1268&$\varnothing$&$\{6,9\}$\\
+6&0268&$\varnothing$&$\{1,4\}$&0248&$\varnothing$&$\{7,9\}$\\
+7&0235&$\varnothing$&$\{2,4\}$&0146&$\varnothing$&$\{8,9\}$\\
+\midrule
+8&0128&$\{0\}$&$\{1\}$&0348&$\{6\}$&$\{7\}$\\
+9&2345&$\{1\}$&$\{2\}$&1456&$\{7\}$&$\{8\}$\\
+10&3678&$\{2\}$&$\{0\}$&2678&$\{8\}$&$\{6\}$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+It remains to treat the two templates in Lemma~\ref{classification}.
+Assign weight zero to the last type of $X$ if it is absent. Table~\ref{cuts}
+can be checked by containment. For example, in cut 1 for $X$, the set
+$1257$ contains no triple, and its complement $03468$ contains exactly
+$036$ and $048$, of types $3$ and $6$.
+
+Suppose no allocation works. In each of cuts 1 to 7, the group receiving
+$\bar A$ has zero loss. Giving $A$ to either group must then make that
+group lose more than $1/7$. Thus \emph{each} of the seven pairs in the
+$I(\bar A)$ column is heavy for \emph{both} groups.
+
+Set $(i,j,k,\ell)=(0,1,2,4)$ for $X$ and $(6,7,8,9)$ for $Y$. Fix either
+group. The first four pairs are disjoint and avoid $i,j,k,\ell$. They use
+more than $4/7$ of its mass. Consequently
+\[
+ w_i+w_j+w_k+w_\ell<3/7,\qquad
+ \min\{w_i,w_j,w_k\}+w_\ell>1/7 ,
+\]
+where the second inequality follows from cuts 5 to 7. At most one of
+$i,j,k$ is heavy. Indeed, if two were heavy, adding the weight of the
+remaining index together with $\ell$ would give a sum greater than $3/7$.
+
+In cuts 8 to 10, give $A$ to blue. The lost types, red first, are
+\[
+ (i,j),\qquad (j,k),\qquad (k,i).
+\]
+Each index occurs once in each position. At most one cut fails for red
+and at most one fails for blue. At least one cut works for both groups,
+a contradiction.
+\end{proof}
+
+\pagebreak[3]
+\section{Consequences}
+
+\subsection{An obstruction to a combined loss bound}
+The proof for eight goods controls the sum of the two losses. Already
+on nine goods this stronger conclusion can fail. Give each group the
+uniform distribution on the twelve affine lines of $X$. If one side has
+size $s$ and $M$ lines are monochromatic, counting pairs on the same
+side gives
+\[
+ \binom{s}{2}+\binom{9-s}{2}=3M+(12-M)=12+2M.
+\]
+The left side is at least $16$, so the combined loss is at least
+$2/12=1/6$. Cut 8 for $X$ gives each group loss $1/12$, which is optimal
+for the larger loss. Thus the two separate bounds in Theorem~\ref{main}
+reach instances for which a combined loss of $1/7$ is impossible.
+
+\begin{corollary}
+In a nonempty finite $3$-uniform multihypergraph with $m$ edges and
+at most thirteen distinct edges, the vertices can be partitioned so that
+each part contains at most $\lfloor m/7\rfloor$ edges, counting multiplicity.
+\end{corollary}
+\begin{proof}
+Use the same distribution in both groups, giving each triple its
+multiplicity divided by $m$. Apply Theorem~\ref{main} and use integrality.
+\end{proof}
+
+\subsection{Finding an allocation}
+The reduction in Section~\ref{sec:reduction} is constructive. Keep the original goods
+in each merged block. Once at most nine blocks remain, test the at most
+$2^9=512$ assignments and return the first one satisfying both inequalities.
+This avoids identifying the template. The theorem leaves open the
+unrestricted question of Ireland \cite{Ireland}, even for nine goods
+with more than thirteen request types.
+
+\section*{Verification}
+The accompanying \texttt{FairTriples.lean} uses Lean 4.34.1 and its
+standard library. Theorems \texttt{fair\_X} and \texttt{fair\_Y} prove
+existence of an allocation for arbitrary natural-number counts for both
+groups, with the cuts checked by reduction. Their only reported axioms
+are \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+The reduction, classification, eight-good argument and extension to real
+weights are proved on paper. The separate Python script
+\texttt{check\_triples.py} enumerates all 840 labeled twelve-triple systems
+and, for a fixed excess triangle, 720 systems of type $X$ and 180 of type
+$Y$. It also checks the cuts, the sharp example and the eight-good counts.
+
+\section*{Use of artificial intelligence}
+GPT-6.3 Astra is used to assist in this project, including selecting this question, developing the argument,
+searching for the cuts, writing the verification code and drafting the text.
+
+\begin{thebibliography}{2}
+\bibitem{Ireland} D. Ireland.
+\emph{Two groups, three wanted goods: five sixths can always be satisfied},
+preprint, 2026. \href{https://hexagonmath.org/pdf/2612.07605v1}{Hexagon 2612.07605v1}.
+\bibitem{SS} E. Segal-Halevi and W. Suksompong.
+\emph{Democratic fair allocation of indivisible goods},
+Artificial Intelligence \textbf{277} (2019), 103167.
+\href{https://doi.org/10.1016/j.artint.2019.103167}{doi:10.1016/j.artint.2019.103167}.
+\end{thebibliography}
+\end{document}
